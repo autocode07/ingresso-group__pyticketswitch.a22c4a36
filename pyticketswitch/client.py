@@ -660,24 +660,22 @@ class Client(object):
 
         """
         params = {'event_id': event_id}
-
+    
         self.add_optional_kwargs(params, **kwargs)
-
+    
         response = self.make_request('months.v1', params)
-
-        if 'results' not in response:
+    
+        if 'month' not in response:
             raise exceptions.InvalidResponseError(
-                "got no results key in json response"
+                "got no month key in json response"
             )
-
-        result = response.get('results', {})
-        raw_months = result.get('month', [])
-
+    
+        raw_months = response.get('month', [])
         months = [
             Month.from_api_data(data)
             for data in raw_months
         ]
-
+    
         return months
 
     def list_performances(self, event_id, start_date=None, end_date=None,
