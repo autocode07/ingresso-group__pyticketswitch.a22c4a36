@@ -19,10 +19,11 @@ class User(JSONMixin, object):
             content.
 
     """
-    def __init__(self, id_, name=None, country=None, sub_user=None,
-                 is_b2b=False, statement_descriptor=None,
-                 backend_group=None, content_group=None):
 
+    def __init__(self, id_, name=None, country=None, sub_user=None, is_b2b=
+        False, statement_descriptor=None, backend_group=None, content_group
+        =None):
+        """Initialize a User object with the provided attributes."""
         self.id = id_
         self.name = name
         self.country = country
@@ -47,12 +48,12 @@ class User(JSONMixin, object):
 
         """
         return cls(
-            data.get('user_id'),
-            name=data.get('real_name'),
-            country=data.get('default_country_code'),
+            id_=data.get('id'),
+            name=data.get('name'),
+            country=data.get('country'),
             sub_user=data.get('sub_user'),
-            is_b2b=data.get('is_b2b'),
+            is_b2b=data.get('is_b2b', False),
             statement_descriptor=data.get('statement_descriptor'),
             backend_group=data.get('backend_group'),
-            content_group=data.get('content_group'),
+            content_group=data.get('content_group')
         )
