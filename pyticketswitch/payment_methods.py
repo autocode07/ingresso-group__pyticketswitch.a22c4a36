@@ -56,26 +56,6 @@ class CardDetails(object):
             the return_url.
     """
 
-    def __init__(self, card_number, expiry_month=None,
-                 expiry_year=None, start_month=None, start_year=None,
-                 ccv2=None, issue_number=None, billing_address=None,
-                 return_url=None, return_token=None, user_agent=None,
-                 accept=None, remote_site=None):
-
-        self.card_number = card_number
-        self.expiry_month = expiry_month
-        self.expiry_year = expiry_year
-        self.start_month = start_month
-        self.start_year = start_year
-        self.ccv2 = ccv2
-        self.issue_number = issue_number
-        self.billing_address = billing_address
-        self.return_url = return_url
-        self.return_token = return_token
-        self.user_agent = user_agent
-        self.accept = accept
-        self.remote_site = remote_site
-
     def as_api_parameters(self):
         """Generates a dictionary of parameters to be passed back to the API.
 
