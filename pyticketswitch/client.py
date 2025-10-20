@@ -246,17 +246,6 @@ class Client(object):
 
         parse_float = decimal.Decimal if self.use_decimal else float
 
-        try:
-            contents = response.json(parse_float=parse_float)
-        except ValueError:
-            raise exceptions.InvalidResponseError(
-                ("Unable to parse json data from {} response with status "
-                 "code `{}`").format(
-                    endpoint,
-                    response.status_code,
-                )
-            )
-
         if 'error_code' in contents:
 
             if contents['error_code'] == 3:
