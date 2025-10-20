@@ -138,14 +138,13 @@ class Trolley(JSONMixin, object):
             When no bundle with that source code is present returns :obj:`None`.
 
         """
-
         if not self.bundles:
             return None
-
+    
         for bundle in self.bundles:
             if bundle.source_code == source_code:
                 return bundle
-
+    
         return None
 
     def get_item(self, item_number):
