@@ -13,8 +13,8 @@ vcr_post = vcr.VCR(match_on=('method', 'scheme', 'host', 'port', 'path', 'query'
 
 @given(u'my account is set up to allow a user to buy on credit')
 def on_credit_debitor(context):
-    context.client = Client('demo', 'demopass')
-    context.payment_method = None
+    """TODO: Implement this function"""
+    context.client = Client('demo-credit', 'demopass')
 
 
 @given(u'my account is set up to use a card debitor')
